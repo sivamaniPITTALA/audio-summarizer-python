@@ -1,75 +1,65 @@
-# Summarizing Audio Files in Python
+# Audio Summarizer in Python
 
-This repository contains a Python application that allows users to summarize audio files, whether from YouTube videos, microphone input, or uploaded files. The application utilizes various libraries and tools for audio processing, transcription, and text summarization.
+[![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Flask](https://img.shields.io/badge/Flask-2.2.5-000000?logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE.md)
 
-## Features
+A Python and Flask web application that extracts audio from **YouTube/video URLs, uploaded media files, or live microphone input**, removes background noise, transcribes speech to text, and generates concise text summaries—supporting both an offline/local pipeline (`without/`) and **AssemblyAI** integration (`AssemblyAI API/`).
 
-- Summarize audio from YouTube videos.
-- Summarize audio from microphone input.
-- Summarize uploaded audio files.
+---
 
-## Prerequisites
+## Processing Pipeline
 
-Ensure you have the following installed on your system:
-
-- [Python](https://www.python.org/downloads/): The programming language used for this project.
-- [Flask](https://pypi.org/project/Flask/): A web framework for building the application.
-- [Summarizer](https://pypi.org/project/summarizer/): A library for text summarization.
-- [youtube_dl](https://pypi.org/project/youtube_dl/): A library for downloading YouTube videos.
-- [MoviePy](https://pypi.org/project/moviepy/): A library for video editing.
-- [SpeechRecognition](https://pypi.org/project/SpeechRecognition/): A library for audio processing.
-- [pytube](https://pypi.org/project/pytube/): A library for downloading YouTube videos.
-- [PyAudio](https://pypi.org/project/PyAudio/): A library for audio input/output.
-- [Wave](https://docs.python.org/3/library/wave.html): A module for working with WAV files.
-- [PocketSphinx](https://pypi.org/project/pocketsphinx/): A library for speech recognition.
-- [pydub](https://pypi.org/project/pydub/): A library for audio processing.
-- [librosa](https://pypi.org/project/librosa/): A library for audio analysis.
-- [noisereduce](https://pypi.org/project/noisereduce/): A library for noise reduction.
-- [NumPy](https://pypi.org/project/numpy/): A library for numerical operations.
-- [ffmpeg](https://www.ffmpeg.org/): A multimedia framework used for video and audio processing.
-
-You can install these dependencies using the following command:
-
-```bash
-pip install Flask summarizer youtube_dl moviepy SpeechRecognition pytube PyAudio pydub librosa noisereduce numpy
+```mermaid
+flowchart LR
+    IN["Input Source<br/>(YouTube URL / Audio-Video Upload / Microphone)"] --> EXT["Audio Extraction<br/>(MoviePy / FFmpeg)"]
+    EXT --> DENOISE["Noise Reduction<br/>(noisereduce + librosa)"]
+    DENOISE --> STT["Speech-to-Text<br/>(SpeechRecognition / PocketSphinx / AssemblyAI)"]
+    STT --> SUM["Text Summarization<br/>(summarizer)"]
+    SUM --> OUT["Web UI Summary Output"]
 ```
 
-## Usage
+---
 
-1. **Clone the repository:**
-    ```bash
-    git clone https://github.com/sivamaniPITTALA/Summarizing-Audio-Files-in-Python.git
-    cd Summarizing-Audio-Files-in-Python
-    ```
+## Repository Structure
 
-2. **Install dependencies:**
-    ```bash
-    pip install -r requirements.txt
-    ```
+| Path | Contents |
+| :--- | :--- |
+| **`without/`** | Main Flask web app (`app_final2.py`, `app_final.py`, `app.py`), HTML/CSS templates (`templates/`), noise removal & Telugu/English speech scripts |
+| **`AssemblyAI API/`** | AssemblyAI SDK & API scripts (`AssemblyAI_SDK.py`, `AssemblyAI_lib.py`, `vedio_audio.py`) |
+| **`test/`** | Standalone test scripts (`basic_without.py`, `static_input.py`, `youtube_VL_summar.py`) |
+| **`.github/workflows/`** | CodeQL static security analysis workflow (`codeql.yml`) |
+| **`requirements.txt`** | Python package dependencies |
 
-3. **Run the application:**
-    ```bash
-    python app.py
-    ```
+---
 
-4. **Access the web interface:**
-    Open your web browser and navigate to [http://localhost:5000](http://localhost:5000).
+## Getting Started
 
-5. **Configuration:**
-    Adjust configuration parameters in `app.py` if needed.
+### 1. Prerequisites
+- Python 3.9+
+- **FFmpeg** installed and available on your system `PATH`
 
-6. **Contributing:**
-    Contributions are welcome! If you find a bug or have a suggestion, please open an issue. Pull requests are encouraged.
+### 2. Clone & install dependencies
 
-7. **License:**
-    This project is licensed under the MIT License - see the LICENSE file for details.
+```bash
+git clone https://github.com/sivamaniPITTALA/audio-summarizer-python.git
+cd audio-summarizer-python
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
 
-8. **Acknowledgments:**
-    Thanks to **[S. Naga Raju](https://www.kitsw.ac.in/departments/CSE/Faculty_profiles/S.Nagaraju.html)**, Associate Professor in the Department of Computer Science & Engineering, for providing valuable information and clearing doubts.
+### 3. Run the Flask web app
 
-    Thanks to the creators of the libraries and tools used in this project.
+```bash
+cd without
+python app_final2.py
+```
 
+Open `http://127.0.0.1:5000` in your browser to summarize a video URL, uploaded audio/video file, or microphone recording.
 
+---
 
+## License
 
-
+Licensed under the [MIT License](./LICENSE.md).
