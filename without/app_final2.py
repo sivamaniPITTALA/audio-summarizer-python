@@ -1,8 +1,9 @@
 import os
+import uuid
 from flask import Flask, render_template, request, redirect, url_for
 from summarizer import Summarizer
 import subprocess
-import youtube_dl
+import yt_dlp
 import moviepy.editor as mp
 import speech_recognition as sr
 from pytube import YouTube
@@ -296,11 +297,7 @@ def summarize_file_audio():
 
     if uploaded_file:
         # Save the uploaded file to the "uploads" folder
-        from werkzeug.utils import secure_filename
-        sanitized_filename = secure_filename(uploaded_file.filename)
-        video_file_path = os.path.normpath(os.path.join(app.config['UPLOAD_FOLDER'], sanitized_filename))
-        if not video_file_path.startswith(os.path.abspath(app.config['UPLOAD_FOLDER'])):
-            return "Invalid file path."
+        video_file_path = os.path.join(app.config['UPLOAD_FOLDER'], f"{uuid.uuid4().hex}.mp4")
         uploaded_file.save(video_file_path)
 
         # Process the uploaded video file

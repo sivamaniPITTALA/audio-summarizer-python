@@ -2,7 +2,7 @@ import os
 from flask import Flask, render_template, request, redirect, url_for
 from summarizer import Summarizer
 import subprocess
-import youtube_dl
+import yt_dlp
 import moviepy.editor as mp
 import speech_recognition as sr
 from pytube import YouTube

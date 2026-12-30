@@ -1,9 +1,10 @@
 # Import necessary libraries
 import os  # Operating System library for file and folder operations
+import uuid
 from flask import Flask, render_template, request, redirect, url_for  # Flask for web application
 from summarizer import Summarizer  # Summarizer library for text summarization
 import subprocess  # Subprocess module for running external commands
-import youtube_dl  # YouTube downloader library
+import yt_dlp  # YouTube downloader library
 import moviepy.editor as mp  # MoviePy library for video editing
 import speech_recognition as sr  # SpeechRecognition library for audio processing
 from pytube import YouTube  # pytube library for downloading YouTube videos
@@ -296,7 +297,7 @@ def summarize_file_audio():
 
     if uploaded_file:
         # Save the uploaded file to the "uploads" folder
-        video_file_path = os.path.join(app.config['UPLOAD_FOLDER'], uploaded_file.filename) # type: ignore
+        video_file_path = os.path.join(app.config['UPLOAD_FOLDER'], f"{uuid.uuid4().hex}.mp4")
         uploaded_file.save(video_file_path)
 
         # Process the uploaded video file

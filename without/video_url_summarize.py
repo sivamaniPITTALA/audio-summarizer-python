@@ -2,7 +2,7 @@ import os
 
 import moviepy.editor as mp
 import speech_recognition as sr
-import youtube_dl
+import yt_dlp
 from summarizer import Summarizer
 
 
@@ -12,7 +12,7 @@ def download_youtube_video(url, save_path):
             'format': 'bestaudio/best',
             'outtmpl': os.path.join(save_path, "video.%(ext)s"),
         }
-        with youtube_dl.YoutubeDL(ydl_opts) as ydl:
+        with yt_dlp.YoutubeDL(ydl_opts) as ydl:
             info_dict = ydl.extract_info(url, download=True)
         return os.path.join(save_path, f"video.{info_dict['ext']}")
     except Exception as e:

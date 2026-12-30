@@ -1,4 +1,5 @@
 import os
+import uuid
 from flask import Flask, render_template, request
 from summarizer import Summarizer
 import moviepy.editor as mp
@@ -111,7 +112,7 @@ def summarize_file_audio():
 
     if uploaded_file:
         # Save the uploaded file to the "uploads" folder
-        video_file_path = os.path.join(app.config['UPLOAD_FOLDER'], uploaded_file.filename)
+        video_file_path = os.path.join(app.config['UPLOAD_FOLDER'], f"{uuid.uuid4().hex}.mp4")
         uploaded_file.save(video_file_path)
 
         # Process the uploaded video file
