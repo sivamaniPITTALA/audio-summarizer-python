@@ -73,7 +73,8 @@ def summarize_microphone_audio():
         else:
             return "No speech detected."
     except sr.RequestError as e:
-        return f"Could not request results: {str(e)}"
+        app.logger.warning("Speech recognition request failed: %s", e)
+        return "Could not request results. Please try again.", 502
     except sr.UnknownValueError:
         return "No speech detected."
 
@@ -107,7 +108,8 @@ def summarize_video_audio():
             else:
                 return "Transcription failed. Check the audio file for issues."
         except sr.RequestError as e:
-            return f"Could not request results: {str(e)}"
+            app.logger.warning("Speech recognition request failed: %s", e)
+            return "Could not request results. Please try again."
     else:
         return "Video download failed. Check the video URL and your internet connection."
 
@@ -160,4 +162,4 @@ def summarize_file_audio():
         return "No file uploaded."
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=False)
