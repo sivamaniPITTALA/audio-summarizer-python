@@ -9,4 +9,3 @@ pocketsphinx==5.1.1
 librosa==0.8.1
 noisereduce==2.0.0
 numpy==1.22.0
-Time==0.1
